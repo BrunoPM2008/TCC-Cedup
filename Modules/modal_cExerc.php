@@ -59,7 +59,7 @@
                     <span id="preview-text"></span>
                     <img id="image-preview" src="#" alt="Pré-visualização">
                 </div>
-                <input type="file" id="file-input" name="img" accept="image/*">
+                <input type="file" id="file-input" name="img" accept="image/*" required>
             </div>
 
             <div class="btns">

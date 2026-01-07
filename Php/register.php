@@ -34,27 +34,37 @@ function validar_cpf($cpf) {
 }
 
 if (!validar_cpf($cpf)) {
-    $_SESSION['login_error'] = "Cpf invalido!";
+    $_SESSION['login_error'] = "Cpf inválido!";
     header("Location: ../register.php");
     exit();
 }
 
-    $sql = "INSERT INTO usuario (email, senha, cpf, tipo)
-            VALUES ('".$login."', '".md5($senha)."', '".$cpf."', 'Usuario')";
-    $ret = mysqli_query($id, $sql);
+$sql_check = "SELECT * FROM usuario WHERE email = '$login' OR cpf = '$cpf' LIMIT 1";
+$res_check = mysqli_query($id, $sql_check);
+
+if (mysqli_num_rows($res_check) > 0) {
+    $_SESSION['login_error'] = "Email ou CPF já cadastrado!";
+    header("Location: ../register.php");
+    exit();
+}
+
+/* CADASTRAR USUÁRIO */
+$sql = "INSERT INTO usuario (email, senha, cpf, tipo)
+        VALUES ('".$login."', '".md5($senha)."', '".$cpf."', 'Usuario')";
+$ret = mysqli_query($id, $sql);
 
 if ($ret) {
     $_SESSION['id_login'] = $cpf;
-    $_SESSION['tipo'] = "Perfil  ";
+    $_SESSION['tipo'] = "Perfil";
 
     $sql_Perfil = "INSERT INTO Perfil (cpf_usuario, peso, altura, sexo, imc, tempo_Treino)
-        VALUES ('".$cpf."', ".$peso.", ".$altura.", '".$sexo."', ".$imc.", '00:00:00')";
-        echo $sql_Perfil;
-    $res_Perfil = mysqli_query($id, $sql_Perfil);
+                   VALUES ('".$cpf."', ".$peso.", ".$altura.", '".$sexo."', ".$imc.", '00:00:00')";
+
+    mysqli_query($id, $sql_Perfil);
 
     header("Location: ../dashboard.php");
     exit();
 } else {
-    echo "<script language='javascript'>alert('Erro ao cadastrar usuário. Tente novamente mais tarde!');</script>";
+    echo "<script>alert('Erro ao cadastrar usuário. Tente novamente mais tarde!');</script>";
 }
 ?>

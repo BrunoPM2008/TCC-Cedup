@@ -865,13 +865,13 @@ dialog#CTModal::backdrop {
     }
 
     .nada {
-        font-size: 1.3em;
+        font-size: 1.1em;
         text-align: center;
     }
 
     .search #searchBar {
         padding: 10px;
-        margin: 8px 0;
+        margin: 20px 0;
     }
 
     article.training {

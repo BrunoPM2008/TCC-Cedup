@@ -35,7 +35,7 @@ const btn = document.getElementById('eye');
 const password = document.getElementById('password');
 
 btn.addEventListener('mousedown', () => { password.type = 'text'; btn.style.opacity = "1"; });
-btn.addEventListener('mouseup', () => { password.type = 'password'; btn.style.opacity = ".6"; });
+btn.addEventListener('mouseup', () => { password.type = 'text'; btn.style.opacity = ".6"; });
 btn.addEventListener('mouseleave', () => { password.type = 'password'; btn.style.opacity = ".6"; });
 
 function openModal(modalId) {

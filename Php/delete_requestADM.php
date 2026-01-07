@@ -20,7 +20,7 @@ $id_pedido = $_GET['id_pedido'];
 
 $resPerfil = mysqli_fetch_assoc(mysqli_query($id, "SELECT id_perfil FROM pedido_treino WHERE id_pedido=" . $id_pedido));
 
-$resCpf = mysqli_fetch_assoc(mysqli_query($id, "SELECT cpf_usuario FROM perfil WHERE id_perfil=" . $resPerfil['id_perfil']));
+$resCpf = mysqli_fetch_assoc(mysqli_query($id, "SELECT cpf_usuario FROM Perfil WHERE id_perfil=" . $resPerfil['id_perfil']));
 
 $info = mysqli_fetch_assoc(mysqli_query($id, "SELECT * FROM usuario WHERE cpf= '" . $resCpf['cpf_usuario'] . "'"));
 

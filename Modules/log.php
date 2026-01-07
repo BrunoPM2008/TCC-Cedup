@@ -1,5 +1,5 @@
 <?php
-$sql_log = "SELECT * FROM logs";
+$sql_log = "SELECT * FROM logs ORDER BY data_hora DESC;";
 $res_log = mysqli_query($id, "$sql_log");
 ?>
 
@@ -15,6 +15,11 @@ $res_log = mysqli_query($id, "$sql_log");
                         </div>
                         <div class="desc">
                             <span><?php echo "Detalhe: " . $linhaLog['detalhes']; ?></span>
+                            
+                        <p style="color: #ccc; font-size: 1em; text-align: left;">
+                            <?php echo "Data: " . $linhaLog['data_hora']; ?>
+                        </p>
+
                         </div>
                     </div>
                     <div class="delet">

@@ -594,6 +594,12 @@ article {
         margin-left: 5px;
     }
     
+    .eye{
+        right:  0; 
+        top: 20px; 
+        width: 40px;
+    }
+    
     .btns{
         flex-direction: column;
         display: flex;
@@ -603,7 +609,7 @@ article {
     }
 
     .interface {
-        margin: auto 3vw auto 17vw;
+        margin: auto 3vw auto 15vw;
     }
 
     dialog {
@@ -674,7 +680,7 @@ article {
     }
 
     .btns button {
-        margin: 0 5px;
+        margin: 5px 0;
         width: 90%;
     }
 
